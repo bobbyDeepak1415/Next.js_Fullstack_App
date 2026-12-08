@@ -6,10 +6,13 @@ type SkillsPageParams={
     }
 }
 
-export default function SkillsPage({params}:SkillsPageParams) {
-  return (
+export default async function SkillsPage({params}:SkillsPageParams) {
+  
+    const {identifier}=await params
+  
+    return (
     <div>
-      Skills details Page
+      This is the Details page for {identifier}
       
     </div>
   )
