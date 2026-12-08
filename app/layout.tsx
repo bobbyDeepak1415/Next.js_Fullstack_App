@@ -26,14 +26,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         
-<nav className="text-3xl gap-4 flex p-2">
-  <Link href='/'>Home</Link>
-  <Link href='/about'>About</Link>
-</nav>
-<div>
+<div className="navbar bg-base-100 shadow-sm">
+  <a className="btn btn-ghost text-xl">daisyUI</a>
+</div>
+<main>
 
         {children}
-</div>
+</main>
 
         </body>
     </html>
