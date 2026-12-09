@@ -1,10 +1,25 @@
 import React from 'react'
+import { SKILLS } from './SKILLS'
+import Link from 'next/link'
 
 export default function SkillsPage() {
+  
+  const skills=SKILLS
+  
   return (
-    <div>
-      Skills Page baby
-    </div>
+    <section>
+      <h1>Skills page:</h1>
+
+<ul>
+  {skills.map((skill)=>(
+    <li key={skill.id}>
+
+      <Link href={`/skills/${skill.id}`}>{skill.name}</Link>
+    </li>
+  ))}
+</ul>
+
+    </section>
   )
 }
 

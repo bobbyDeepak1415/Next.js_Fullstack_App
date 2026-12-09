@@ -4,14 +4,17 @@ import {SKILLS} from '@/app/skills/SKILLS'
 
 
 type SkillsPageParams={
-    params:Promise<{identifier:string}>
+    params:{identifier:string}
 }
 
 
 
-async function Skilldetails({params}:SkillsPageParams) {
+
+
+export default async function SkillsPage({params}:SkillsPageParams) {
+
   
-   const {identifier}=await params
+  const {identifier}=await params
 
     const skill=SKILLS.find((skill)=>skill.id===identifier)
   
@@ -31,16 +34,5 @@ async function Skilldetails({params}:SkillsPageParams) {
       
     </article>
     )
-
-}
-
-
-export default async function SkillsPage({params}:SkillsPageParams) {
-  return (
-    <Suspense fallback={<p>Loading skills</p>}>
-      <Skilldetails params={params}/>
-    </Suspense>
-   
-  )
 }
 
