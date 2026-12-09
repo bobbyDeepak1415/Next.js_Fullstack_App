@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Link from "next/link";
+import Header from './components/Header'
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -26,9 +27,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         
-<div className="navbar bg-base-100 shadow-sm">
-  <a className="btn btn-ghost text-xl">daisyUI</a>
-</div>
+        <Header/>
+
 <main>
 
         {children}
