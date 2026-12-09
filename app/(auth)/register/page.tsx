@@ -3,7 +3,7 @@ import React from 'react'
 export default function page() {
   return (
     <div>
-      Register page
+      Register page baby
     </div>
   )
 }
