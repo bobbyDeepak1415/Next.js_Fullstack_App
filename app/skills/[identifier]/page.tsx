@@ -1,9 +1,9 @@
 
 'use client'
 
-import {SKILLS} from '@/app/skills/SKILLS'
+import {Skill, SKILLS} from '@/app/skills/SKILLS'
 import { useParams } from 'next/navigation';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 
 
@@ -11,13 +11,19 @@ import { useState } from 'react';
 
 export default function SkillsPage() {
 
-  const [skills,setSkills]=useState(SKILLS)
-  const [skill,setSkill]=useState(null)
-  
   const params = useParams<{ identifier: string}>()
+  const [skills,setSkills]=useState(SKILLS)
+  const [skill,setSkill]=useState<Skill | null>(null)
   
   
-  const skill=SKILLS.find((skill)=>skill.id===params.identifier)
+  useEffect(()=>{
+    const skill=SKILLS.find((skill)=>skill.id===params.identifier)
+if(skill){
+
+  setSkill(skill)
+}
+  },[params.identifier])
+  
   
   console.log("skills detail page,skill found: ",skill)
 
