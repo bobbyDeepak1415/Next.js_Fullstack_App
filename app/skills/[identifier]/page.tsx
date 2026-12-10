@@ -1,7 +1,6 @@
 
 
 import {getSkills, Skill, SKILLS} from '@/app/skills/SKILLS'
-import { useParams } from 'next/navigation';
 
 
 
@@ -17,7 +16,10 @@ export default async function SkillsPage({params}:SkillsPageProps) {
   
 
   const skills=await getSkills()
-const skill=skills.find((skill)=>skill.id===params.identifier)  
+
+  const {identifier}=await params
+
+const skill=skills.find((skill)=>skill.id===identifier)  
   
   
   console.log("skills detail page,skill found: ",skill)
