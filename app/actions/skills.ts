@@ -26,10 +26,9 @@ export async function createSkill(prevState:any,formData:FormData) {
 
     }
 
-addSkill(newSkill)
+await addSkill(newSkill)
 revalidatePath('/skills')
 redirect('/skills')
 
 
 }
-``

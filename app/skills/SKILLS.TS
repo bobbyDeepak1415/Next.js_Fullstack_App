@@ -28,14 +28,18 @@ export let SKILLS:Skill[]=[
 ]
 
 
-export function getSkills(){
+export async function getSkills(){
     return [...SKILLS]
 }
 
-export function addSkill(skill:Skill){
+export async function addSkill(skill:Skill){
+
+    await new Promise((resolve)=>setInterval(resolve,3000))
 
     SKILLS=[...SKILLS,skill]
 
     console.log("Skills updated",SKILLS)
+
+    return getSkills()
 
 }
