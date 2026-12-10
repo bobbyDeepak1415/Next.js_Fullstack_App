@@ -1,4 +1,8 @@
-import React from 'react'
+'use server'
+
+import { redirect } from 'next/navigation';
+import { addSkill } from '../skills/SKILLS';
+import { revalidatePath } from 'next/cache';
 
 export async function createSkill(prevState:any,formData:FormData) {
  
@@ -21,6 +25,10 @@ export async function createSkill(prevState:any,formData:FormData) {
         updatedAt:new Date().toString(),
 
     }
+
+addSkill(newSkill)
+revalidatePath('/skills')
+redirect('/skills')
 
 
 }

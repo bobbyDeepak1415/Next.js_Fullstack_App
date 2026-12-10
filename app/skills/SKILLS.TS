@@ -8,7 +8,7 @@ export  type Skill={
 }
 
 
-export const SKILLS:Skill[]=[
+export let SKILLS:Skill[]=[
     {
     id:"1",
     name:"Skill 1",
@@ -26,3 +26,16 @@ export const SKILLS:Skill[]=[
     updatedAt:"26/12/10"
 }
 ]
+
+
+export function getSkills(){
+    return [...SKILLS]
+}
+
+export function addSkill(skill:Skill){
+
+    SKILLS=[...SKILLS,skill]
+
+    console.log("Skills updated",SKILLS)
+
+}
