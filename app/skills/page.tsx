@@ -4,6 +4,9 @@ import Link from 'next/link'
 
 export default function SkillsPage() {
   
+
+  console.log("skills page",SKILLS)
+
   const skills=SKILLS
   
   return (

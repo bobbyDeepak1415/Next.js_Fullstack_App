@@ -2,9 +2,13 @@ import Link from 'next/link'
 import React from 'react'
 
 function Header() {
+
+    console.log("Header page")
+
+
   return (
     <div className="navbar bg-base-100 shadow-sm">
-  <a className="btn btn-ghost text-xl">daisyUI</a>
+  <a className="btn btn-ghost text-xl">daisyfUI</a>
 
 <div className='flex-1'></div>
 <ul className='menu menu-horizontal p-0'>

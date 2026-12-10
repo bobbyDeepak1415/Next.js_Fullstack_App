@@ -1,24 +1,27 @@
-import React, { Suspense } from 'react'
+
+'use client'
 
 import {SKILLS} from '@/app/skills/SKILLS'
-
-
-type SkillsPageParams={
-    params:{identifier:string}
-}
+import { useParams } from 'next/navigation';
+import { useState } from 'react';
 
 
 
 
 
-export default async function SkillsPage({params}:SkillsPageParams) {
+export default function SkillsPage() {
+
+  const [skills,setSkills]=useState(SKILLS)
+  const [skill,setSkill]=useState(null)
+  
+  const params = useParams<{ identifier: string}>()
+  
+  
+  const skill=SKILLS.find((skill)=>skill.id===params.identifier)
+  
+  console.log("skills detail page,skill found: ",skill)
 
   
-  const {identifier}=await params
-
-    const skill=SKILLS.find((skill)=>skill.id===identifier)
-  
-
     if(!skill){
       return <h2>Skill not found</h2>
     }
