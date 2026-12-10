@@ -1,13 +1,12 @@
 import React from 'react'
-import { SKILLS } from './SKILLS'
+import { getSkills, SKILLS } from './SKILLS'
 import Link from 'next/link'
 
-export default function SkillsPage() {
+export default async function SkillsPage() {
   
 
-  console.log("skills page",SKILLS)
 
-  const skills=SKILLS
+  const skills= await getSkills()
   
   return (
     <section>
@@ -26,5 +25,5 @@ export default function SkillsPage() {
     </section>
   )
 }
-
+ 
 
