@@ -12,6 +12,7 @@ export default function SkillsPage() {
   return (
     <section>
       <h1>Skills page:</h1>
+      <Link href='/skills/create'>Create Skill</Link>
 
 <ul>
   {skills.map((skill)=>(
